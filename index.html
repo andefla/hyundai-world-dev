@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYUNDAI WORLD · PRISA Media Colombia</title>
+<link rel="stylesheet" href="style.css">
+<main aria-label="Universo Hyundai">
+ <img class="map" src="assets/world.png" alt="Glorieta Hyundai con siete estaciones">
+ <div id="car"></div>
+</main>
+<footer>
+ <div class="brand"><strong>HYUNDAI</strong> WORLD<small>Nuevos caminos, infinitas posibilidades.</small></div>
+ <div class="help"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> &nbsp; o &nbsp; <kbd>WASD</kbd> &nbsp; para conducir <span>·</span> Haz clic en un pin para ir</div>
+ <div class="progress"><div id="count" aria-live="polite"></div><div id="bars"></div></div>
+ <button id="full" aria-label="Alternar pantalla completa" title="Pantalla completa"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg></button>
+</footer>
+<dialog aria-labelledby="title"><h1 id="title"></h1><p>Contenido en desarrollo.</p><form method="dialog"><button>← &nbsp; Regresar al universo</button></form></dialog>
+<script type="module" src="app.js"></script>
+</html>
