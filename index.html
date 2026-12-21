@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HYUNDAI WORLD · PRISA Media Colombia</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css">
+<link rel="icon" href="data:,">
 <main aria-label="Universo Hyundai">
  <img class="map" src="assets/world.png" alt="Glorieta Hyundai con siete estaciones">
  <div id="car"></div>
@@ -16,4 +18,71 @@
 </footer>
 <dialog aria-labelledby="title"><h1 id="title"></h1><p>Contenido en desarrollo.</p><form method="dialog"><button>← &nbsp; Regresar al universo</button></form></dialog>
 <script type="module" src="app.js"></script>
+<template id="service" data-name="Taller Hyundai">
+<article class="workshop">
+ <section class="opening">
+  <img data-depth src="assets/taller/taller-apertura.webp" alt="Especialista de servicio junto a una Hyundai TUCSON">
+  <header>
+   <div class="credit" data-in>Taller Hyundai + PRISA Media</div>
+   <h1 data-in>El conocimiento también nos mueve.</h1>
+  </header>
+  <div class="down" aria-hidden="true">↓</div>
+ </section>
+ <section class="opportunity">
+  <div class="portrait"><img data-depth src="assets/taller/taller-experto.webp" alt="Experto Hyundai en el taller"></div>
+  <div>
+   <h2 data-in>Detrás de cada Hyundai hay un equipo de expertos.</h2>
+   <p data-in>Hagamos que su conocimiento llegue mucho más allá del taller.</p>
+   <p data-in>Convirtamos su experiencia en información útil, cercana y fácil de entender.</p>
+  </div>
+ </section>
+ <section class="proposal">
+  <header>
+   <h2 data-in>De expertos Hyundai a expertos de todos.</h2>
+   <p data-in>Contenidos protagonizados por especialistas Hyundai y amplificados a través del ecosistema de PRISA Media.</p>
+  </header>
+  <div class="caption">Ejemplos conceptuales de contenido</div>
+  <div class="examples">
+   <figure data-in>
+    <img src="assets/taller/taller-contenido-aceite.webp" alt="Especialista con un envase de aceite">
+    <figcaption>¿Qué aceite necesita mi carro?</figcaption>
+   </figure>
+   <figure data-in>
+    <svg viewBox="0 0 270 480" aria-hidden="true">
+     <circle cx="135" cy="154" r="110" stroke-dasharray="2 7"/>
+     <path d="M60 220 A100 100 0 1 1 210 220" stroke-width="7" stroke-dasharray="340 160"/>
+     <path d="M147 86L97 167H131L121 218L175 139H140Z" fill="white" stroke="none"/>
+    </svg>
+    <figcaption>¿Cómo aprovechar mejor la autonomía?</figcaption>
+   </figure>
+   <figure data-in>
+    <svg viewBox="0 0 270 480" aria-hidden="true">
+     <circle cx="182" cy="110" r="54" fill="#fff" stroke="none"/>
+     <path d="M-5 154L55 93L121 159L154 132L210 169L280 122V310H-5Z" fill="#007e9f" stroke="none"/>
+     <path d="M-5 126L89 178L157 148L275 198V480H-5Z" fill="#003f76" stroke="none"/>
+     <path d="M-90 384 C360 219 -100 206 135 166 C-35 212 420 213 140 384" fill="#001b3d" stroke="white"/>
+    </svg>
+    <figcaption>¿Estamos listos para viajar?</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="reach">
+  <h2 data-in>Un conocimiento que llega más lejos.</h2>
+  <dl>
+   <div data-in><dt>RADIO</dt><dd>Recomendaciones y conversaciones.</dd></div>
+   <div data-in><dt>REDES SOCIALES</dt><dd>Videos útiles y explicativos.</dd></div>
+   <div data-in><dt>DIGITAL</dt><dd>Contenidos de consulta.</dd></div>
+  </dl>
+ </section>
+ <section class="closing">
+  <img data-depth src="assets/taller/taller-cierre.webp" alt="Entrega de llaves al cliente en Hyundai">
+  <div data-in>
+   <h2>La confianza no termina cuando entregamos las llaves.</h2>
+   <p>La construimos en cada kilómetro.</p>
+   <strong>CONFIANZA · RESPALDO · FIDELIZACIÓN</strong>
+   <button data-exit>← &nbsp; Regresar al universo Hyundai</button>
+  </div>
+ </section>
+</article>
+</template>
 </html>

@@ -1,3 +1,4 @@
+import {present} from './story.js'
 import {stations,driver} from './roads.js'
 const $=s=>document.querySelector(s)
 const {car,remaining,move}=driver()
@@ -45,18 +46,21 @@ function openStation(i){
  visited.add(i)
  try{localStorage.setItem(storage,JSON.stringify([...visited]))}catch{}
  progress()
+ const template=document.getElementById(stations[i][3])
+ if(template)return present(dialog,template)
  $('#title').textContent=stations[i][0]
  dialog.showModal()
 }
 const controls=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD']
 window.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
  if(dialog.open||e.ctrlKey||e.metaKey||e.altKey)return
  if(controls.includes(e.code)){
   e.preventDefault()
   keys.add(e.code)
   target=null
   if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur()
- }else if(e.key==='Enter'&&!e.repeat&&near>=0&&document.activeElement===document.body)openStation(near)
+ }else if(e.key==='Enter'&&!e.repeat&&near>=0&&document.activeElement===document.body){e.preventDefault();openStation(near)}
  else if(e.key==='Escape')target=null
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
@@ -86,7 +90,8 @@ function frame(now){
    const close=near===i&&target===null
    pin.classList.toggle('near',close)
    pin.classList.toggle('going',target===i)
-   pin.lastChild.textContent=stations[i][0]+(close?' · Enter':'')
+   const label=stations[i][0]+(close?'\nENTER · Explorar':'')
+   if(pin.lastChild.textContent!==label)pin.lastChild.textContent=label
   })
  }
  requestAnimationFrame(frame)
