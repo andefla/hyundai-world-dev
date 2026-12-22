@@ -21,15 +21,19 @@ export function present(dialog, template){
  reader.querySelectorAll('[data-in]').forEach(el=>reveal.observe(el))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const layers=[...reader.querySelectorAll('[data-depth]')]
- const scene=reader.querySelector('.convergence')
+ const scene=reader.querySelector('.convergence, .model')
  const compact=matchMedia('(max-width:800px),(max-aspect-ratio:1/1)')
- const steps=scene?[
+ const steps=scene?.matches('.model') ? [...scene.querySelectorAll('[data-step]')].map(el=>{
+  const [start,end]=el.dataset.step.split(' ').map(Number)
+  return {el,start,end}
+ }) : scene?[
   ['header',0,.29],['.phone',.21,.52],['.laptop',.37,.66],
   ['.mic',.49,.76],['.audio',.57,.83],['.orbit',.68,.91],['strong',.8,1]
  ].map(([selector,start,end])=>({el:scene.querySelector(selector),start,end})):[]
  function converge(){
   if(!scene)return
-  const progress=1-scene.getBoundingClientRect().top/reader.clientHeight
+  const {top,height}=scene.getBoundingClientRect()
+  const progress=(reader.clientHeight-top)/(reader.clientHeight + (scene.matches('.model') ? height*.10 : 0))
   for(const {el,start,end} of steps){
    const t=reduced.matches||compact.matches?1:Math.min(1,Math.max(0,(progress-start)/(end-start)))
    const show=t*t*(3-2*t)
