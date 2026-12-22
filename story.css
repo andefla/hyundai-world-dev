@@ -139,7 +139,7 @@
 @media(max-aspect-ratio:1/1),(max-width:700px){
  .mobility .closing img{top:20%;height:48vw;mask-image:linear-gradient(transparent,black 8% 86%,transparent)}
 }
-.mobility .topics{grid-template-columns:repeat(3,1fr);gap:3.5vw}
+:is(.mobility,.dealers) .topics{grid-template-columns:repeat(3,1fr);gap:3.5vw}
 .franchise{background:white;color:var(--blue);padding:var(--section-space) 7vw}
 .franchise header{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:5vw}
 .franchise h2{font-size:4.1vw}
@@ -170,9 +170,9 @@
 .franchise .topics svg{stroke:#007fa6}
 .franchise strong{display:block;font-size:2.35vw;text-align:center;margin:var(--block-space) auto 0}
 @media(max-width:800px),(max-aspect-ratio:1/1){
- .mobility .topics,.franchise header{grid-template-columns:1fr;gap:28px}
- .mobility .topics dt{display:flex;align-items:center}
- .mobility .topics svg{flex:none}
+ :is(.mobility,.dealers) .topics,.franchise header{grid-template-columns:1fr;gap:28px}
+ :is(.mobility,.dealers) .topics dt{display:flex;align-items:center}
+ :is(.mobility,.dealers) .topics svg{flex:none}
  .franchise h2{font-size:min(8.7vw,64px)}
  .composition{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:auto;gap:6vw 2vw;margin:7vw auto}
  .composition figure{position:static;width:100%}
@@ -180,4 +180,32 @@
  .source div{width:82%;margin:auto}
  .paths{top:46%;height:58%;opacity:.4}
  .franchise strong{font-size:24px;margin-top:var(--block-space)}
+}
+
+/* Concesionarios · recorrido comercial */
+.dealers .opening img{object-position:26% 36%}
+.dealers .portrait img{object-position:center 35%}
+.dealers .model{margin-top:var(--block-space)}
+.journey{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;--photo:22vw}
+.journey figure{position:relative;z-index:1;margin:0;--dy:6%;--dx:-4%}
+.journey .route{position:absolute;top:0;left:0;width:100%;height:var(--photo);--dy:0px;transform:none;opacity:1}
+.route path{stroke:var(--cyan);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:var(--rest,0);fill:none}
+.journey figure>img,.broadcast{height:var(--photo);object-fit:cover;display:block;margin:auto;border-radius:50%}
+.connection{width:66%;object-position:center 48%}
+.visit{width:100%;object-position:48% center}
+.broadcast{position:relative}
+.broadcast img{position:absolute}
+.broadcast img:first-child{width:85%;top:18%;left:4%}
+.broadcast img:nth-child(2){width:33%;top:4%;left:0}
+.broadcast img:last-child{width:42%;bottom:3%;right:0}
+.journey figcaption{font-weight:800;font-size:clamp(16px,1.45vw,34px);letter-spacing:.08em;color:#007b9c;margin-top:1.5vw}
+.journey p{font-size:clamp(16px,1.28vw,32px);margin:.55em auto 0;color:#27384a;max-width:32ch;text-wrap:balance}
+.dealers .franchise strong{margin-bottom:0}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .journey{grid-template-columns:1fr;gap:32px;--photo:min(60vw,310px)}
+ .journey figure{width:min(100%,400px);margin:auto}
+ .journey figcaption{margin-top:16px}
+ .journey .route{display:none}
+ .journey figure+figure:before{content:"";display:block;height:32px;width:2px;background:var(--cyan);margin:0 auto 16px}
+ .dealers .opportunity h2{font-size:min(8.6vw,62px)}
 }
