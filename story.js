@@ -9,7 +9,7 @@ export function present(dialog, template){
  dialog.innerHTML='<div class="reader" tabindex="0" autofocus></div><button class="back" data-exit>← &nbsp; Volver al universo</button>'
  const reader=dialog.firstChild
  reader.append(template.content.cloneNode(true))
- for(const button of dialog.querySelectorAll('[data-exit]'))button.onclick=()=>dialog.close()
+ for(const button of dialog.querySelectorAll('[data-exit]'))button.onclick=()=>{dialog.close();restore()}
  dialog.showModal()
  reader.focus()
  const reveal=new IntersectionObserver(entries=>{
@@ -54,7 +54,10 @@ export function present(dialog, template){
  window.addEventListener('resize',queue)
  reduced.addEventListener('change',queue)
  update()
- dialog.addEventListener('close',()=>{
+ dialog.addEventListener('close',restore)
+ function restore(){
+  if(dialog.open)return
+  dialog.removeEventListener('close',restore)
   cancelAnimationFrame(frame)
   window.removeEventListener('resize',queue)
   reduced.removeEventListener('change',queue)
@@ -63,5 +66,5 @@ export function present(dialog, template){
   dialog.removeAttribute('aria-label')
   dialog.setAttribute('aria-labelledby',previous.id)
   dialog.replaceChildren(placeholder)
- },{once:true})
+ }
 }
