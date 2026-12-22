@@ -104,6 +104,7 @@
 }
 
 /* Lanzamientos 2027 · variaciones sobre el sistema del Taller */
+.launches .convergence{padding-bottom:0}
 .launches .preview-cars{
  top:0;height:calc(100% + 34px);
  background:
