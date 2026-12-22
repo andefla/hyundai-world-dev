@@ -139,7 +139,7 @@
 @media(max-aspect-ratio:1/1),(max-width:700px){
  .mobility .closing img{top:20%;height:48vw;mask-image:linear-gradient(transparent,black 8% 86%,transparent)}
 }
-:is(.mobility,.dealers) .topics{grid-template-columns:repeat(3,1fr);gap:3.5vw}
+:is(.mobility,.dealers,.drive) .topics{grid-template-columns:repeat(3,1fr);gap:3.5vw}
 .franchise{background:white;color:var(--blue);padding:var(--section-space) 7vw}
 .franchise header{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:5vw}
 .franchise h2{font-size:4.1vw}
@@ -170,9 +170,9 @@
 .franchise .topics svg{stroke:#007fa6}
 .franchise strong{display:block;font-size:2.35vw;text-align:center;margin:var(--block-space) auto 0}
 @media(max-width:800px),(max-aspect-ratio:1/1){
- :is(.mobility,.dealers) .topics,.franchise header{grid-template-columns:1fr;gap:28px}
- :is(.mobility,.dealers) .topics dt{display:flex;align-items:center}
- :is(.mobility,.dealers) .topics svg{flex:none}
+ :is(.mobility,.dealers,.drive) .topics,.franchise header{grid-template-columns:1fr;gap:28px}
+ :is(.mobility,.dealers,.drive) .topics dt{display:flex;align-items:center}
+ :is(.mobility,.dealers,.drive) .topics svg{flex:none}
  .franchise h2{font-size:min(8.7vw,64px)}
  .composition{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:auto;gap:6vw 2vw;margin:7vw auto}
  .composition figure{position:static;width:100%}
@@ -208,4 +208,52 @@
  .journey .route{display:none}
  .journey figure+figure:before{content:"";display:block;height:32px;width:2px;background:var(--cyan);margin:0 auto 16px}
  .dealers .opportunity h2{font-size:min(8.6vw,62px)}
+}
+
+/* Test Drive */
+.drive .opening img{object-position:69% center}
+.drive .portrait img{object-position:50% 48%}
+.drive .closing img{object-position:46% 50%}
+.drive .franchise header+dl dt{position:relative}
+.drive .franchise dt:not(:only-child)::after{
+ content:"";position:absolute;left:5vw;right:0;top:1.8vw;height:1px;background:#00aad25e
+}
+.drive .franchise dl>div:last-child dt::after{display:none}
+drive-gallery{display:block;margin:var(--block-space) 0 var(--section-space);--glide:680ms cubic-bezier(.22,.7,.2,1)}
+drive-gallery:focus-visible,drive-gallery button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.panorama{position:relative;overflow:hidden;background:#001328;color:white;touch-action:pan-y pinch-zoom;user-select:none}
+.film{display:flex;transform:translateX(var(--offset,0%));transition:transform var(--glide)}
+.film figure{position:relative;margin:0;flex:0 0 100%;aspect-ratio:2.14;overflow:hidden}
+.film img{position:absolute;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform var(--glide)}
+.film [aria-hidden=true] img{transform:scale(1.045)}
+.film figcaption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:0 6% 4%;background:linear-gradient(transparent 42%,#00132850 62%,#001328ed);font-size:clamp(16px,1.45vw,32px);font-weight:500}
+.film h3{font-size:clamp(30px,3.45vw,84px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:0 0 .3em;text-wrap:balance}
+.panorama button{position:absolute;top:50%;transform:translateY(-50%);left:2%;padding:0;display:grid;place-items:center;width:44px;height:44px;background:#00132891;border:1px solid #fffb;border-radius:50%}
+.panorama button:last-child{left:auto;right:2%}
+.panorama button[aria-disabled=true]{opacity:.38;cursor:default}
+.panorama svg{width:20px;fill:none;stroke:white;stroke-width:2}
+drive-gallery nav{position:relative;display:flex;margin:1.5vw auto 0;max-width:1100px}
+drive-gallery nav:before,drive-gallery nav:after{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:2px;background:#00aad23d}
+drive-gallery nav:after{background:var(--cyan);transform-origin:left;transform:scaleX(var(--progress,0));transition:transform var(--glide)}
+drive-gallery nav button{position:relative;z-index:1;width:25%;padding:36px 0 5px;border:none;color:var(--blue);font-weight:700;font-size:clamp(12px,1.22vw,24px)}
+drive-gallery nav button:before{content:"";position:absolute;top:18px;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);background:white;border:2px solid var(--cyan);border-radius:50%;transition:box-shadow .25s}
+drive-gallery nav button[aria-current=step],drive-gallery nav button:hover{background:none;color:#007b9c}
+drive-gallery nav button[aria-current=step]:before{background:var(--cyan);box-shadow:0 0 0 5px #00aad22b}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .drive .franchise dt::after{display:none}
+ .drive .opening img{object-position:42% center}
+ .film figure{aspect-ratio:1/1.1}
+ .film figure:first-child img{object-position:15% center}
+ .film figure:nth-child(2) img{object-position:68% center}
+ .film figure:nth-child(3) img{object-position:65% center}
+ .film figure:last-child img{object-position:56% center}
+ .film figcaption{background:linear-gradient(transparent 28%,#001328ed);padding-bottom:6%;font-size:clamp(14px,3.6vw,19px)}
+ .film h3{font-size:clamp(21px,5.8vw,40px)}
+ .panorama button{top:14%}
+ drive-gallery nav{margin:12px -5vw 0}
+}
+@media(prefers-reduced-motion:reduce){
+ drive-gallery{--glide:0s}
+ .film [aria-hidden=true] img{transform:none}
+ drive-gallery nav button:before{transition:none}
 }

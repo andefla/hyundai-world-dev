@@ -18,6 +18,7 @@
 </footer>
 <dialog aria-labelledby="title"><h1 id="title"></h1><p>Contenido en desarrollo.</p><form method="dialog"><button>← &nbsp; Regresar al universo</button></form></dialog>
 <script type="module" src="app.js"></script>
+<script type="module" src="drive-gallery.js"></script>
 <template id="service" data-name="Taller Hyundai">
 <article class="workshop">
  <section class="opening">
@@ -356,6 +357,105 @@
   <div data-in>
    <h2>Que el próximo encuentro con Hyundai suceda en sus concesionarios.</h2>
    <strong>CERCANÍA · TRÁFICO · OPORTUNIDADES</strong>
+   <button data-exit>← &nbsp; Regresar al universo Hyundai</button>
+  </div>
+ </section>
+</article>
+</template>
+<template id="track" data-name="Hyundai Test Drive — Experiencia Nacional">
+<article class="workshop drive">
+ <section class="opening">
+  <img data-depth src="assets/test-drive/apertura.webp" alt="Un Hyundai frente a las montañas">
+  <header><h1 data-in>Colombia, nuestro gran escenario.</h1></header>
+  <div class="down" aria-hidden="true">↓</div>
+ </section>
+ <section class="opportunity">
+  <div class="portrait"><img data-depth src="assets/test-drive/viajeros.webp" alt="Tres viajeros junto a un Hyundai en un mirador entre montañas"></div>
+  <div>
+   <h2 data-in>Hay experiencias que solo se viven en el camino.</h2>
+   <p data-in>Llevemos a nuestros talentos, invitados y audiencias a descubrir Colombia a bordo de Hyundai.</p>
+   <p data-in>Convirtamos cada recorrido en una historia que merezca ser contada.</p>
+  </div>
+ </section>
+ <section class="proposal">
+  <h2 data-in>Un país. Infinitas experiencias.</h2>
+  <dl class="topics">
+   <div data-in><dt><svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M2 40 20 8l18 32H2Zm27-16 6-10 11 26h-8M12 22l6 2 4-5 5 2"/><circle cx="36" cy="7" r="4"/>
+   </svg>Naturaleza y aventura</dt></div>
+   <div data-in><dt><svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M3 43h42M6 43V21h11v22m0-22V10l12-5v12m2 26V32m-20-5v3m0 5v2M23 15v4m0 6v4M36 36s-9-10-9-16a9 9 0 1 1 18 0q0 6-9 16Z"/><circle cx="36" cy="20" r="3"/>
+   </svg>Destinos y ciudades</dt></div>
+   <div data-in><dt><svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M3 34h42l-4 5H7Zm3 0a18 18 0 0 1 36 0M24 16v-5m-4 0h8M12 29q2-5 7-7"/>
+   </svg>Gastronomía</dt></div>
+   <div data-in><dt><svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="15" cy="19" r="7"/><path d="M2 41a13 13 0 0 1 26 0M25 9V5h20v16H34l-6 6v-6m3-8h8m-6 16q11 1 11 12"/>
+   </svg>Personas e historias</dt></div>
+   <div data-in><dt><svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M18 36V11l22-6v26M18 18l22-6"/><ellipse cx="11" cy="36" rx="7" ry="5"/><ellipse cx="33" cy="31" rx="7" ry="5"/>
+   </svg>Cultura y entretenimiento</dt></div>
+   <div data-in><dt><svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="20"/><circle cx="24" cy="25" r="4"/><path d="M5 19Q24 13 43 19M4 24q16 2 16 19m8 0q0-17 16-19"/>
+   </svg>Experiencia de conducción</dt></div>
+  </dl>
+ </section>
+ <section class="franchise">
+  <header data-in>
+   <h2>Cada kilómetro, <em>una nueva historia.</em></h2>
+   <p>Desde PRISA Media diseñaremos recorridos y experiencias en los que Hyundai será nuestro aliado de movilidad, acompañando a los protagonistas y convirtiendo cada destino en una oportunidad de contenido.</p>
+  </header>
+  <drive-gallery data-in tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Etapas del viaje por Colombia">
+   <div class="panorama">
+    <div class="film" aria-live="polite">
+     <figure>
+      <img src="assets/test-drive/partida.webp" alt="Viajeros preparando el equipaje antes de salir">
+      <figcaption><h3>Todo comienza con un destino.</h3>Expectativa y preparación.</figcaption>
+     </figure>
+     <figure>
+      <img src="assets/test-drive/recorrido.webp" alt="Hyundai en una carretera de montaña">
+      <figcaption><h3>El camino también es protagonista.</h3>Experiencias y contenidos en movimiento.</figcaption>
+     </figure>
+     <figure>
+      <img src="assets/test-drive/encuentros.webp" alt="Viajeros conversando con un productor de café">
+      <figcaption><h3>Historias que encontramos en el camino.</h3>Personas, cultura y experiencias.</figcaption>
+     </figure>
+     <figure>
+      <img src="assets/test-drive/destino.webp" alt="Llegada a una hacienda cafetera al atardecer">
+      <figcaption><h3>Llegamos mucho más lejos.</h3>Una experiencia que se convierte en contenido.</figcaption>
+     </figure>
+    </div>
+    <button aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button aria-label="Etapa siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+   </div>
+   <nav aria-label="Recorrido">
+    <button>Partida</button><button>Recorrido</button><button>Encuentros</button><button>Destino</button>
+   </nav>
+  </drive-gallery>
+  <header data-in>
+   <h2>Una experiencia real. <em>Todo un ecosistema para contarla.</em></h2>
+   <p>Nuestros talentos viven la experiencia. Nuestros contenidos cuentan las historias. Nuestras marcas las llevan mucho más lejos.</p>
+  </header>
+  <dl class="topics">
+   <div data-in>
+    <dt><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 43 16 6m28 37L32 6M24 7v5m0 7v7m0 8v9"/></svg>VIVIMOS</dt>
+    <dd>Experiencias reales a bordo de Hyundai.</dd>
+   </div>
+   <div data-in>
+    <dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="12" width="28" height="24" rx="4"/><path d="m31 20 13-7v22l-13-7M10 19h5"/></svg>CONTAMOS</dt>
+    <dd>Historias y contenidos generados durante cada recorrido.</dd>
+   </div>
+   <div data-in>
+    <dt><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><path d="M16 15a12 12 0 0 0 0 18m16-18a12 12 0 0 1 0 18M10 9a21 21 0 0 0 0 30M38 9a21 21 0 0 1 0 30"/></svg>AMPLIFICAMOS</dt>
+    <dd>Todo el poder de nuestro ecosistema de marcas.</dd>
+   </div>
+  </dl>
+ </section>
+ <section class="closing">
+  <img data-depth src="assets/test-drive/cierre.jpg" alt="Dos vehículos Hyundai avanzan juntos al atardecer">
+  <div data-in>
+   <h2>No solo recorremos Colombia. La vivimos a bordo de Hyundai.</h2>
+   <strong>EXPERIENCIA · CONEXIÓN · RECORDACIÓN</strong>
    <button data-exit>← &nbsp; Regresar al universo Hyundai</button>
   </div>
  </section>
