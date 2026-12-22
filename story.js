@@ -33,7 +33,9 @@ export function present(dialog, template){
  function converge(){
   if(!scene)return
   const {top,height}=scene.getBoundingClientRect()
-  const progress=(reader.clientHeight-top)/(reader.clientHeight + (scene.matches('.model') ? height*.10 : 0))
+  // Completar las capas cuando el bloque ya cabe entero en pantalla.
+  const travel=scene.matches('.model') ? reader.clientHeight+height*.10 : Math.min(height,reader.clientHeight)
+  const progress=(reader.clientHeight-top)/travel
   for(const {el,start,end} of steps){
    const t=reduced.matches||compact.matches?1:Math.min(1,Math.max(0,(progress-start)/(end-start)))
    const show=t*t*(3-2*t)

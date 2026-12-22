@@ -6,7 +6,11 @@
 .story button:hover{background:#002c5f}
 [data-in]{opacity:0;transform:translateY(32px);transition:opacity .75s,transform .85s cubic-bezier(.2,.7,.2,1)}
 [data-in].visible{opacity:1;transform:none}
-.workshop{--blue:#002c5f;--cyan:#00aad2;font-family:Manrope,Arial,sans-serif}
+/* Ritmo vertical común. El texto conserva aire y la foto ocupa toda la fila. */
+.workshop{
+ --section-space:clamp(40px,4vw,76px);
+ --block-space:clamp(28px,3.5vw,64px);
+ --blue:#002c5f;--cyan:#00aad2;font-family:Manrope,Arial,sans-serif}
 .workshop section{position:relative;overflow:hidden}
 .workshop h1,.workshop h2{margin:0;font-size:clamp(38px,5.2vw,112px);font-weight:800;line-height:1.06;letter-spacing:-.05em;text-wrap:balance}
 .workshop p{font-size:clamp(18px,1.5vw,32px);text-wrap:pretty;font-weight:500;line-height:1.55;margin:1em 0 0;color:inherit}
@@ -20,8 +24,9 @@
 .opening header{font-size:clamp(16px,1.5vw,32px);padding-top:calc(1lh + 1.6em)}
 .opening .down{position:absolute;bottom:5%;right:6%;font-size:32px}
 .opportunity,.proposal header{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
-.opportunity{background:#f4f6f8;color:var(--blue);padding:9vw 7vw 9vw 0}
-.portrait{position:relative;overflow:hidden;height:52vw}
+.opportunity{background:#f4f6f8;color:var(--blue);padding-right:7vw}
+.opportunity>.portrait+div{padding-block:var(--section-space)}
+.portrait{position:relative;overflow:hidden;align-self:stretch;min-height:52vw}
 .portrait img{object-position:53% center}
 .opportunity p{max-width:32ch;color:#27384a}
 .closing{align-items:end;text-align:center;justify-content:center;padding-bottom:5vh;min-height:max(100dvh,65vw)}
@@ -38,7 +43,8 @@
  .opening h1{font-size:10vw}
  .down{display:none}
  .opportunity,.proposal header{grid-template-columns:1fr}
- .opportunity{padding:15vw 7vw}
+ .opportunity{padding-inline:7vw;row-gap:0}
+ .opportunity>.portrait+div{padding-top:var(--block-space)}
  .portrait{height:80vw}
 
 }
@@ -55,19 +61,19 @@
  .opening:before,.closing:before{background:linear-gradient(transparent max(42vw,34dvh),#001328 max(84vw,65dvh))}
  .story .back{left:auto;right:4vw;top:10px}
 }
-.proposal{padding:6vw 7vw;background:var(--blue)}
+.proposal{padding:var(--section-space) 7vw;background:var(--blue)}
 .proposal header{grid-template-columns:1.35fr 1fr}
 .proposal h2{font-size:4.1vw}
 .proposal p{margin:0;color:#ddedf8}
-.topics{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:3vw;margin:5vw 0 0}
+.topics{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:3vw;margin:var(--block-space) 0 0}
 .topics svg{display:block;width:3.6vw;margin-bottom:1.3vw;stroke:#70e1ff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .topics dt{font-size:1.75vw;font-weight:700;letter-spacing:-.035em}
 .topics dd{margin:.45em 0 0;color:#d2e5f4;font-size:1.28vw;line-height:1.55}
 .topics div:nth-child(2){transition-delay:.1s}
 .topics div:nth-child(3){transition-delay:.2s}
 
-.workshop .convergence{overflow:clip;background:white;color:var(--blue);padding-bottom:44dvh}
-.spread{position:sticky;top:0;display:grid;grid-template-columns:46% 54%;min-height:100dvh;padding:7vh 3vw 6vh 6vw;align-content:center;align-items:center}
+.workshop .convergence{overflow:clip;background:white;color:var(--blue);padding-bottom:0}
+.spread{position:sticky;top:0;display:grid;grid-template-columns:46% 54%;padding:var(--section-space) 3vw var(--section-space) 6vw;align-content:center;align-items:center}
 .spread header div{color:#007b9c;font-size:clamp(12px,1vw,22px);font-weight:800;letter-spacing:.15em;margin-bottom:1.6em}
 .spread h2{font-size:min(4.65vw,8.2vh);line-height:1.03;text-wrap:balance}
 .spread em{font-style:normal;color:#007fa6}
@@ -83,20 +89,18 @@
 .orbit{--x:0%;--y:0%;--size:100%;--level:0;fill:none;stroke:#00aad277;stroke-width:1}
 .stage{opacity:var(--show,1);transform:translate(calc(var(--dx,0%) * var(--rest,0)),calc(var(--dy,24px) * var(--rest,0))) scale(calc(1 - .055 * var(--rest,0)))}
 @media(max-width:800px),(max-aspect-ratio:1/1){
- .proposal{padding:12vw 7vw}
  .proposal header,.topics,.spread{grid-template-columns:1fr}
  .proposal h2,.spread h2{font-size:clamp(32px,8.7vw,64px)}
  .topics{gap:28px;margin-top:36px}
  .topics svg{float:left;width:36px;margin:3px 16px 0 0}
  .topics dt{font-size:18px}
  .topics dd{margin-left:52px;font-size:16px}
- .spread{position:relative;padding:80px 7vw;gap:28px}
+ .spread{position:relative;padding:var(--section-space) 7vw;gap:28px}
  .ensemble{width:min(100%,520px)}
  .spread strong{font-size:24px;margin:0;text-wrap:balance}
  .stage{transform:none}
 }
 @media(max-width:800px),(max-aspect-ratio:1/1),(prefers-reduced-motion:reduce){
- .workshop .convergence{padding-bottom:0}
  .spread{position:relative}
 }
 @media(prefers-reduced-motion:reduce){
@@ -104,7 +108,6 @@
 }
 
 /* Lanzamientos 2027 · variaciones sobre el sistema del Taller */
-.launches .convergence{padding-bottom:0}
 .launches .preview-cars{
  top:0;height:calc(100% + 34px);
  background:
@@ -137,13 +140,13 @@
  .mobility .closing img{top:20%;height:48vw;mask-image:linear-gradient(transparent,black 8% 86%,transparent)}
 }
 .mobility .topics{grid-template-columns:repeat(3,1fr);gap:3.5vw}
-.franchise{background:white;color:var(--blue);padding:8vw 7vw 6vw}
+.franchise{background:white;color:var(--blue);padding:var(--section-space) 7vw}
 .franchise header{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:5vw}
 .franchise h2{font-size:4.1vw}
 .franchise em,.amplify h3{font-style:normal;color:#007fa6}
 .franchise header p,.franchise dd{color:#27384a}
 .franchise header p{margin:0}
-.model{text-align:center;margin:7vw auto 0}
+.model{text-align:center;margin:var(--section-space) auto 0}
 .model .name{font-size:clamp(14px,1.25vw,30px);color:#007b9c;font-weight:800;letter-spacing:.15em}
 .model h3,.franchise strong{font-size:clamp(26px,3vw,72px);line-height:1.1;font-weight:800;letter-spacing:-.04em;text-wrap:balance;margin:.45em auto}
 .composition{position:relative;isolation:isolate;aspect-ratio:1000/440;width:min(100%,140vh);margin:2vw auto 0}
@@ -165,19 +168,16 @@
 .amplify h3{margin-bottom:.22em}
 .amplify p{margin:0}
 .franchise .topics svg{stroke:#007fa6}
-.franchise strong{display:block;font-size:2.35vw;text-align:center;margin:5vw auto 0}
+.franchise strong{display:block;font-size:2.35vw;text-align:center;margin:var(--block-space) auto 0}
 @media(max-width:800px),(max-aspect-ratio:1/1){
  .mobility .topics,.franchise header{grid-template-columns:1fr;gap:28px}
  .mobility .topics dt{display:flex;align-items:center}
  .mobility .topics svg{flex:none}
- .franchise{padding:14vw 7vw}
  .franchise h2{font-size:min(8.7vw,64px)}
- .model{margin-top:16vw}
  .composition{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:auto;gap:6vw 2vw;margin:7vw auto}
  .composition figure{position:static;width:100%}
  .composition .source{grid-column:1/-1;width:100%;font-size:17px}
  .source div{width:82%;margin:auto}
  .paths{top:46%;height:58%;opacity:.4}
- .franchise strong{font-size:24px;margin-top:10vw}
- .franchise .topics{margin-top:14vw}
+ .franchise strong{font-size:24px;margin-top:var(--block-space)}
 }
