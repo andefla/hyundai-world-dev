@@ -22,7 +22,7 @@
 .opportunity,.proposal header{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
 .opportunity{background:#f4f6f8;color:var(--blue);padding:9vw 7vw 9vw 0}
 .portrait{position:relative;overflow:hidden;height:52vw}
-.portrait img{object-position:14% center}
+.portrait img{object-position:53% center}
 .opportunity p{max-width:32ch;color:#27384a}
 .closing{align-items:end;text-align:center;justify-content:center;padding-bottom:5vh;min-height:max(100dvh,65vw)}
 .closing img{object-position:center 20%}
