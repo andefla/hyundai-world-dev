@@ -17,8 +17,7 @@
 .opening header,.closing div,.down{position:relative;z-index:2}
 .opening header{margin-left:auto;width:47vw}
 .opening h1{font-size:clamp(40px,6.05vw,136px);transition-delay:.2s}
-.credit{font-size:clamp(16px,1.5vw,32px);margin-bottom:1.6em;display:flex;align-items:center;gap:14px}
-.credit:before{content:"";width:3em;height:3px;background:#40d7ff}
+.opening header{font-size:clamp(16px,1.5vw,32px);padding-top:calc(1lh + 1.6em)}
 .opening .down{position:absolute;bottom:5%;right:6%;font-size:32px}
 .opportunity,.proposal header{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
 .opportunity{background:#f4f6f8;color:var(--blue);padding:9vw 7vw 9vw 0}
