@@ -2,10 +2,10 @@
 export const stations = [
  ['Taller de servicio',298,155,'service'],
  ['Vitrina de lanzamientos',512,129,'show'],
- ['Pabellón cultural coreano',718,157,'culture'],
+ ['Hyundai Boutique',718,157,'culture'],
  ['Test Drive',797,253,'track'],
  ['Centro de contenidos',603,415,'studio'],
- ['Arena de experiencias',411,415,'arena'],
+ ['PRISA Inspira',411,415,'arena'],
  ['Concesionario',268,274,'dealer']
 ]
 const nodes=[]

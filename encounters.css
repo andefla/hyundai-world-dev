@@ -1,0 +1,75 @@
+/* Hyundai Boutique y PRISA Inspira comparten el ritmo de .workshop. */
+:is(.boutique,.inspira) .proposal>h2{font-size:clamp(34px,4.1vw,90px)}
+.boutique .proposal p+p{margin-top:1em}
+.boutique .opening img{object-position:22% center}
+.inspira .opening h1{font-size:clamp(38px,5.45vw,124px);overflow-wrap:break-word}
+.inspira .opening:before{background:linear-gradient(90deg,transparent 15%,#001327ba 55%,#001327eb)}
+.inspira .portrait img{object-position:19% center}
+.inspira .opportunity p{max-width:40ch}
+.inspira .opportunity h2{font-size:clamp(35px,4.2vw,90px)}
+.line-icons,.allies,.projects,inspira-results{display:grid;gap:2vw;margin:var(--block-space) 0 0;padding:0}
+.line-icons{grid-template-columns:repeat(6,1fr);list-style:none;font-size:clamp(16px,1.4vw,32px);font-weight:750;text-wrap:balance}
+.line-icons svg{display:block;width:clamp(42px,3.7vw,84px);margin-bottom:1em;stroke:#70e1ff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
+boutique-map,.partnership>img{display:block;position:relative;width:100%;margin-top:var(--block-space)}
+boutique-map img{display:block;width:100%}
+.story boutique-map [data-info]{position:absolute;translate:-50% -50%;width:44px;height:44px;padding:0;background:none;border:none;border-radius:50%;display:grid;place-items:center}
+boutique-map [data-info]:before{content:"";width:13px;height:13px;border:3px solid white;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 6px #002c5faa;animation:ripple 2.5s ease-in-out infinite}
+boutique-map [aria-expanded=true]:before{background:var(--blue);animation:none}
+@keyframes ripple{50%{box-shadow:0 0 0 9px #002c5f66,0 0 0 14px #00aad233}}
+boutique-map aside{--width:min(330px,46%);position:absolute;left:clamp(2%,var(--anchor) - var(--width)/2,98% - var(--width));top:3%;width:var(--width);padding:16px 38px 16px 18px;background:#001c40f2;color:white;border-radius:5px;font-size:clamp(15px,1.1vw,20px);line-height:1.45}
+boutique-map aside b{display:block;color:#70e1ff;font-size:1.16em;margin-bottom:4px}
+boutique-map aside button{position:absolute;right:0;top:0;padding:4px 10px;border:0;font-size:24px}
+.allies{grid-template-columns:repeat(3,1fr);row-gap:18px;font-size:clamp(15px,1.25vw,28px);color:#27384a}
+.allies h3{grid-column:1/-1;margin:0;font-weight:550}
+.allies b{display:block;font-size:1.45em;color:var(--blue)}
+inspira-results{grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;font-size:clamp(16px,1.38vw,32px);line-height:1.3;text-wrap:balance}
+inspira-results b{display:block;color:#70e1ff;font-size:4.6vw;letter-spacing:-.06em;line-height:1.2;margin-bottom:.16em;font-weight:800}
+.inspira small{display:block;margin-top:1.6em;font-size:clamp(13px,1.05vw,22px);opacity:.86}
+.projects{grid-template-columns:1fr 1fr;gap:3vw}
+.projects img,festival-photos{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+festival-photos{position:relative;background:#001328;overflow:hidden}
+festival-photos img{position:absolute;inset:0;transition:opacity .45s;object-fit:contain}
+festival-photos img[aria-hidden=true]{opacity:0}
+festival-photos button{position:absolute;right:10px;bottom:10px;color:white;background:#001b39de;padding:9px 14px;border:1px solid #ffffff88}
+.projects h3{font-size:clamp(24px,2.45vw,60px);letter-spacing:-.04em;line-height:1.12;margin:.7em 0 0}
+.projects p,.line-icons span{color:#27384a;margin-top:.55em;font-weight:500}
+.partnership{background:#f4f6f8}
+.partnership .line-icons{grid-template-columns:repeat(4,1fr);font-size:clamp(15px,1.22vw,28px)}
+.partnership svg{stroke:#007fa6}
+.line-icons span{display:block;line-height:1.45}
+@media(max-width:1050px){
+ .line-icons{grid-template-columns:repeat(3,1fr);gap:26px 12px}
+ .partnership .line-icons{grid-template-columns:repeat(2,1fr)}
+ boutique-map aside{position:relative;left:0;width:100%;top:auto;border-radius:0}
+}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .inspira .opening:before{background:linear-gradient(transparent max(42vw,34dvh),#001328 max(84vw,65dvh))}
+ .inspira .opening h1{font-size:min(9.4vw,70px)}
+ .inspira .portrait{min-height:66vw}
+ .inspira .portrait img{height:100%;top:0;translate:none!important}
+ .boutique .opening img,.inspira .closing img{object-position:38% center}
+ .projects{grid-template-columns:1fr;gap:32px}
+ inspira-results{grid-template-columns:repeat(2,1fr);gap:20px}
+ inspira-results b{font-size:10vw}
+ inspira-results div:last-child{grid-column:1/-1}
+ .allies{grid-template-columns:1fr;gap:12px}
+ .allies b{font-size:1.1em;margin-right:10px;display:inline}
+}
+@media(max-width:590px){
+ .line-icons{grid-template-columns:repeat(2,1fr)}
+ .partnership .line-icons{grid-template-columns:1fr}
+ .partnership li{padding-left:60px;position:relative}
+ .partnership svg{position:absolute;left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ boutique-map [data-info]:before{animation:none}
+ festival-photos img{transition:none}
+}
+.inspira .partnership small{color:#27384a}
+.inspira .closing small{color:white;margin-top:1em}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .inspira .portrait{height:57.33vw}
+ .inspira .closing img{height:max(74vw,52dvh);object-position:30% center}
+ .inspira .closing:before{background:linear-gradient(transparent max(43vw,29dvh),#001328 max(74vw,52dvh))}
+ .inspira .closing{padding-top:max(64vw,43dvh)}
+}

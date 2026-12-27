@@ -5,6 +5,7 @@
 <title>HYUNDAI WORLD · PRISA Media Colombia</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="encounters.css">
 <link rel="icon" href="data:,">
 <main aria-label="Universo Hyundai">
  <img class="map" src="assets/world.png" alt="Glorieta Hyundai con siete estaciones">
@@ -19,6 +20,7 @@
 <dialog aria-labelledby="title"><h1 id="title"></h1><p>Contenido en desarrollo.</p><form method="dialog"><button>← &nbsp; Regresar al universo</button></form></dialog>
 <script type="module" src="app.js"></script>
 <script type="module" src="drive-gallery.js"></script>
+<script type="module" src="encounters.js"></script>
 <template id="service" data-name="Taller Hyundai">
 <article class="workshop">
  <section class="opening">
@@ -457,6 +459,134 @@
    <h2>No solo recorremos Colombia. La vivimos a bordo de Hyundai.</h2>
    <strong>EXPERIENCIA · CONEXIÓN · RECORDACIÓN</strong>
    <button data-exit>← &nbsp; Regresar al universo Hyundai</button>
+  </div>
+ </section>
+</article>
+</template>
+<template id="culture" data-name="Hyundai Boutique">
+<article class="workshop boutique">
+ <section class="opening">
+  <img data-depth src="assets/boutique/entrada.webp" alt="Una pareja recorre la boutique junto a un Hyundai">
+  <header><h1 data-in>Más allá de la movilidad.</h1></header>
+  <div class="down" aria-hidden="true">↓</div>
+ </section>
+ <section class="opportunity">
+  <div class="portrait"><img data-depth src="assets/boutique/belleza.webp" alt="Una visitante descubre productos de cuidado personal"></div>
+  <div data-in>
+   <h2>Estar presentes en más momentos de la vida.</h2>
+   <p>Acerquemos Hyundai a las personas a través de sus intereses, sus pasiones y sus estilos de vida.</p>
+   <p>Construyamos nuevas conexiones con la marca, incluso cuando comprar un vehículo no está entre sus prioridades.</p>
+  </div>
+ </section>
+ <section class="proposal">
+  <h2 data-in>Un universo de afinidades.</h2>
+  <ul class="line-icons">
+   <li data-in><svg viewBox="0 0 48 48"><path d="M7 17h18v25H7zM12 17V9h8v8M16 9V5h12v3M7 26h18M33 33c-7-4 0-12 3-18 3 6 12 18 0 19Z"/></svg>Belleza y skincare</li>
+   <li data-in><svg viewBox="0 0 48 48"><path d="M10 10h28v28H10zM18 18h12v12H18zM17 4v6m14-6v6M17 38v6m14-6v6M4 17h6m-6 14h6m28-14h6m-6 14h6"/></svg>Tecnología</li>
+   <li data-in><svg viewBox="0 0 48 48"><path d="M24 41Q2 39 3 17Q24 20 24 41Q46 39 45 17Q24 20 24 41M14 20Q15 12 24 4Q33 12 34 20"/></svg>Bienestar</li>
+   <li data-in><svg viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="5"/><path d="m20 17 11 7-11 7Z"/></svg>Entretenimiento</li>
+   <li data-in><svg viewBox="0 0 48 48"><path d="M3 19Q17 19 24 6Q31 19 45 19L40 24H8ZM11 24v16m26-16v16M6 40h36M19 40V29h10v11M24 6V3"/></svg>Cultura coreana</li>
+   <li data-in><svg viewBox="0 0 48 48"><path d="M5 34V23l6-12h26l6 12v11H5ZM6 22h36M10 28h6m16 0h6M9 34v5h6v-5m18 0v5h6v-5"/></svg>Movilidad</li>
+  </ul>
+ </section>
+ <section class="franchise">
+  <header data-in><h2>Diferentes marcas. Una misma experiencia.</h2>
+   <p>Desde PRISA Media proponemos crear un espacio de encuentro entre Hyundai y marcas complementarias, donde las personas puedan descubrir productos, vivir experiencias, conocer vehículos y generar nuevas conexiones con la marca.</p>
+  </header>
+  <boutique-map>
+   <img src="assets/boutique/montaje.webp" alt="Propuesta de boutique con exhibición Hyundai, tecnología, belleza y cultura coreana">
+   <button style="left:46%;top:57%" aria-label="Hyundai" data-info="Exhibición de vehículos, asesoría, test drive y oportunidades comerciales."></button>
+   <button style="left:80%;top:72%" aria-label="Belleza y skincare" data-info="Experiencias de cuidado personal y descubrimiento de productos."></button>
+   <button style="left:10%;top:56%" aria-label="Tecnología y servicios" data-info="Soluciones que complementan la experiencia de movilidad."></button>
+   <button style="left:86%;top:33%" aria-label="Cultura y entretenimiento" data-info="Experiencias inspiradas en las tendencias y afinidades de la cultura coreana."></button>
+   <aside aria-live="polite" hidden><b></b><span></span><button aria-label="Cerrar descripción">×</button></aside>
+  </boutique-map>
+  <div class="allies" data-in>
+   <h3>Posibles aliados comerciales</h3>
+   <div><b>ARUMA</b>Belleza y cuidado personal.</div>
+   <div><b>HYUNDAI</b>Innovación y movilidad.</div>
+   <div><b>GOPASS</b>Tecnología y servicios.</div>
+  </div>
+ </section>
+ <section class="proposal">
+  <header data-in><h2>Conectamos marcas. Creamos experiencias. Multiplicamos su impacto.</h2>
+   <div><p>Desde nuestro ecosistema podemos diseñar la experiencia, convocar audiencias y convertir cada encuentro en contenido convergente.</p>
+   <p>Los talentos de PRISA Media conectan las historias de la boutique con nuevas audiencias antes, durante y después de cada visita.</p></div>
+  </header>
+ </section>
+ <section class="closing">
+  <img data-depth src="assets/boutique/cierre.webp" alt="Dos visitantes exploran un Hyundai en la boutique">
+  <div data-in><h2>Que Hyundai sea parte de tu vida, incluso antes de conducirlo.</h2>
+   <strong>AFINIDAD · EXPERIENCIA · OPORTUNIDADES</strong>
+   <button data-exit>← &nbsp; Regresar al universo Hyundai</button>
+  </div>
+ </section>
+</article>
+</template>
+<template id="arena" data-name="PRISA Inspira">
+<article class="workshop inspira">
+ <section class="opening">
+  <img data-depth src="assets/inspira/auditorio.webp" alt="Auditorio de 100 Nuevos Líderes de Colombia">
+  <header><h1 data-in>Moviendo las conversaciones que transforman Colombia.</h1></header>
+  <div class="down" aria-hidden="true">↓</div>
+ </section>
+ <section class="opportunity">
+  <div class="portrait"><img data-depth src="assets/inspira/santos.webp" alt="Alejandro Santos Rubino en el atril de 100 Nuevos Líderes de Colombia"></div>
+  <div data-in><h2>Conectamos a quienes construyen el futuro.</h2>
+   <p>PRISA Inspira es la unidad de periodismo estratégico de PRISA Media. Conecta a líderes, empresas, gobiernos, academia y ciudadanía.</p>
+   <p>A través de PRISA Inspira, liderado por Alejandro Santos Rubino, generamos espacios de conversación, reflexión y relacionamiento alrededor de los grandes desafíos de Colombia.</p>
+   <p>Una oportunidad para acercar a Hyundai a quienes están pensando y construyendo el futuro del país.</p>
+  </div>
+ </section>
+ <section class="proposal">
+  <h2 data-in>Conversaciones que trascienden.</h2>
+  <inspira-results>
+   <div><b>+100</b>aliados estratégicos</div>
+   <div><b>+1.500</b>líderes convocados</div>
+   <div><b>+300</b>cápsulas editoriales y videopódcast</div>
+   <div><b>+30</b>ciudades impactadas</div>
+   <div><b>+100</b>encuentros de alto nivel</div>
+  </inspira-results>
+  <small>Resultados PRISA Inspira · 2024.</small>
+ </section>
+ <section class="franchise">
+  <h2 data-in>Ser parte de las conversaciones que importan.</h2>
+  <div class="projects">
+   <div data-in>
+    <img src="assets/inspira/santos.webp" alt="Escenario de 100 Nuevos Líderes de Colombia">
+    <h3>100 Nuevos Líderes de Colombia</h3>
+    <p>Acompañar a una generación de protagonistas que están transformando el país desde diferentes sectores y territorios.</p>
+   </div>
+   <div data-in>
+    <festival-photos>
+     <img src="assets/inspira/festival.webp" alt="Fotografía de grupo en el escenario del Festival de las Ideas">
+     <img src="assets/inspira/panel.webp" alt="Panel de expertos en el Festival de las Ideas" aria-hidden="true">
+     <button>Ver panel →</button>
+    </festival-photos>
+    <h3>Festival de las Ideas</h3>
+    <p>Conectar con líderes, expertos y protagonistas alrededor de las conversaciones que definen el futuro de Colombia.</p>
+   </div>
+  </div>
+ </section>
+ <section class="franchise partnership">
+  <header data-in><h2>Hyundai, aliado de quienes mueven el país.</h2>
+   <p>Desde PRISA Media proponemos integrar a Hyundai como aliado estratégico de movilidad de estos grandes encuentros, acompañando a sus protagonistas y generando experiencias y contenidos que trasciendan el evento.</p>
+  </header>
+  <img data-in src="assets/inspira/tucson.webp" alt="Visualización conceptual de una Hyundai Tucson en Villa de Leyva">
+  <ul class="line-icons">
+   <li data-in><svg viewBox="0 0 48 48"><path d="M4 43 16 6m28 37L32 6M24 7v5m0 7v7m0 8v9"/></svg>ALIADO DE MOVILIDAD<span>Traslados y experiencias con los protagonistas.</span></li>
+   <li data-in><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="5"/><path d="M10 24h6l4-8 6 16 4-8h8"/></svg>CONTENIDOS CONVERGENTES<span>Historias, entrevistas y conversaciones.</span></li>
+   <li data-in><svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="5"/><circle cx="9" cy="36" r="5"/><circle cx="39" cy="36" r="5"/><path d="m6 26 9-15m18 0 9 15M18 38h12"/></svg>RELACIONAMIENTO ESTRATÉGICO<span>Encuentros con líderes y tomadores de decisiones.</span></li>
+   <li data-in><svg viewBox="0 0 48 48"><path d="M6 40V8h36v32M2 40h44M12 34v-8l4-7h16l4 7v8ZM12 26h24M17 30h2m10 0h2"/></svg>EXPERIENCIAS DE MARCA<span>Presencia y exhibición de vehículos en espacios estratégicos.</span></li>
+  </ul>
+  <small>Posibilidades de integración comercial sujetas a acuerdo, con plena independencia editorial de los proyectos periodísticos.</small>
+ </section>
+ <section class="closing">
+  <img data-depth src="assets/inspira/cierre.webp" alt="Hyundai en exhibición en un encuentro institucional de PRISA Inspira">
+  <div data-in><h2>Porque mover el país también es contribuir a su futuro.</h2>
+   <strong>LIDERAZGO · REPUTACIÓN · POSICIONAMIENTO</strong>
+   <button data-exit>← &nbsp; Regresar al universo Hyundai</button>
+   <small>Visualización conceptual de la propuesta.</small>
   </div>
  </section>
 </article>
