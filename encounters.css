@@ -73,3 +73,4 @@ festival-photos button{position:absolute;right:10px;bottom:10px;color:white;back
  .inspira .closing:before{background:linear-gradient(transparent max(43vw,29dvh),#001328 max(74vw,52dvh))}
  .inspira .closing{padding-top:max(64vw,43dvh)}
 }
+.boutique-photo{position:relative}
