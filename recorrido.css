@@ -9,8 +9,6 @@
 .campaign img,.campaign:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
 .campaign img{object-position:42% 50%;transform-origin:68% 52%;animation:approach 1.9s ease-out both}
 .campaign:before{content:"";z-index:-1;background:linear-gradient(90deg,#00132792,#00132757 33%,transparent 64%)}
-.campaign .signature{font-weight:800;font-size:min(1.32vw,2.55dvh);letter-spacing:-.025em;animation:lift .52s .25s both}
-.signature span{font-weight:400;margin:0 .42em}
 .campaign h1{font:800 min(7.85vw,15.5dvh)/.96 Manrope,Arial,sans-serif;letter-spacing:-.058em;margin:0 0 0 -.055em}
 .campaign h1 span{display:block;overflow:hidden;padding:.07em .08em;margin:-.07em -.08em;white-space:nowrap}
 .campaign b{display:block;font-weight:inherit;animation:unveil .7s .38s cubic-bezier(.16,.72,.21,1) both}
@@ -20,14 +18,12 @@
 .campaign button span,#finish span{font-size:1.35em;line-height:1;transition:translate .25s}
 .campaign button:focus-visible,#finish:focus-visible{outline:3px solid #5adfff;outline-offset:5px}
 .welcome p{max-width:16em}
-.welcome .signature{position:absolute;top:10dvh}
 .welcome button{color:#002c5f;background:white}
 .welcome button:hover{background:#dcf7ff}
 .welcome button:hover span,#finish:hover span{translate:4px}
 .farewell h1{font-size:min(4.25vw,9dvh);line-height:1.04}
 .farewell p{font-size:min(2.55vw,5dvh);font-weight:700;max-width:13.5em}
-.farewell .signature{margin-top:6dvh;animation-delay:.95s}
-.farewell button{background:none;padding-inline:0;gap:.65em;font-weight:600;animation-delay:1.1s}
+.farewell button{margin-top:calc(11dvh + min(1.8vw,3.5dvh));background:none;padding-inline:0;gap:.65em;font-weight:600;animation-delay:1.1s}
 .farewell button:hover span{translate:-4px}
 .farewell:before{background:linear-gradient(90deg,#001327af,#00132769 40%,transparent 68%)}
 .campaign.leaving{animation:none}
@@ -53,18 +49,15 @@
  .campaign{padding:7dvh 7vw;justify-content:flex-start}
  .campaign img{object-position:66% center}
  .campaign:before{background:linear-gradient(#001327a6,transparent 42%,transparent 60%,#001327bb 86%,#001327de)}
- .campaign .signature{position:static;font-size:clamp(15px,2.4vw,24px)}
- .campaign h1{font-size:min(13vw,10.5dvh);margin-top:3dvh}
+ .campaign h1{font-size:min(13vw,10.5dvh);margin-top:calc(3dvh + clamp(20px,3.3vw,33px))}
  .campaign p{margin-top:auto;font-size:min(5vw,3.4dvh);max-width:19em}
  .campaign button{margin-top:3dvh}
  .farewell img{object-position:77% center}
  .farewell h1{font-size:min(8.4vw,9dvh);margin-top:0}
  .farewell p{font-size:min(6vw,4dvh)}
- .farewell .signature{margin-top:2.5dvh}
- .farewell button{margin-top:1.5dvh;padding-bottom:0}
+ .farewell button{margin-top:calc(4dvh + clamp(20px,3.3vw,33px));padding-bottom:0}
 }
 @media(max-height:500px) and (min-aspect-ratio:5/4){
- .campaign .signature{font-size:12px;top:7dvh}
  .campaign button{font-size:12px;padding-block:.6em}
  .campaign p{font-size:clamp(13px,1.85vw,20px)}
 }
