@@ -7,14 +7,33 @@
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="encounters.css">
 <link rel="icon" href="data:,">
-<main aria-label="Universo Hyundai">
+<meta name="application-name" content="Hyundai World">
+<meta name="version" content="0.9">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="recorrido.css">
+<section class="campaign welcome" tabindex="-1" autofocus aria-labelledby="welcome-title">
+ <img src="assets/recorrido/inicio.webp" alt="" fetchpriority="high">
+ <div class="signature">Hyundai <span>×</span> PRISA Media</div>
+ <h1 id="welcome-title"><span><b>HYUNDAI</b></span> <span><b>WORLD</b></span></h1>
+ <p>Nuevos caminos, infinitas posibilidades.</p>
+ <button>Iniciar recorrido <span>→</span></button>
+</section>
+<section class="campaign farewell" aria-labelledby="farewell-title" hidden>
+ <img src="assets/recorrido/cierre.webp" alt="" fetchpriority="low">
+ <h1 id="farewell-title"><span><b>YA EXPLORAMOS</b></span> <span><b>LAS POSIBILIDADES.</b></span></h1>
+ <p>Ahora, construyamos juntos el camino.</p>
+ <div class="signature">Hyundai <span>×</span> PRISA Media</div>
+ <button><span>←</span> Volver al universo</button>
+</section>
+<main inert aria-label="Universo Hyundai">
  <img class="map" src="assets/world.png" alt="Glorieta Hyundai con siete estaciones">
  <div id="car"></div>
 </main>
-<footer>
+<footer inert>
  <div class="brand"><strong>HYUNDAI</strong> WORLD<small>Nuevos caminos, infinitas posibilidades.</small></div>
  <div class="help"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> &nbsp; o &nbsp; <kbd>WASD</kbd> &nbsp; para conducir <span>·</span> Haz clic en un pin para ir</div>
  <div class="progress"><div id="count" aria-live="polite"></div><div id="bars"></div></div>
+ <button id="finish">Finalizar recorrido <span>→</span></button>
  <button id="full" aria-label="Alternar pantalla completa" title="Pantalla completa"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg></button>
 </footer>
 <dialog aria-labelledby="title"><h1 id="title"></h1><p>Contenido en desarrollo.</p><form method="dialog"><button>← &nbsp; Regresar al universo</button></form></dialog>

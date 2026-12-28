@@ -1,3 +1,4 @@
+import {setupTour} from './recorrido.js'
 import {present} from './story.js'
 import {stations,driver} from './roads.js'
 const $=s=>document.querySelector(s)
@@ -8,6 +9,7 @@ const storage='hyundai-world-v01'
 try{for(const id of JSON.parse(localStorage.getItem(storage)||'[]'))visited.add(id)}catch{}
 let target=null,speed=0,near=-1,angle=0,last=performance.now()
 const keys=new Set()
+const paused=setupTour(()=>{keys.clear();speed=0})
 const sprites='n ne e se s sw w nw'.split(' ').map(dir=>{
  const img=new Image()
  img.src='assets/sprites/tucson-'+dir+'.png'
@@ -54,7 +56,7 @@ function openStation(i){
 const controls=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD']
 window.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
- if(dialog.open||e.ctrlKey||e.metaKey||e.altKey)return
+ if(paused()||dialog.open||e.ctrlKey||e.metaKey||e.altKey)return
  if(controls.includes(e.code)){
   e.preventDefault()
   keys.add(e.code)
@@ -71,7 +73,7 @@ let dx=0,dy=0
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000)
  last=now
- if(!dialog.open){
+ if(!dialog.open&&!paused()){
   const x=held('ArrowRight','KeyD')-held('ArrowLeft','KeyA')
   const y=held('ArrowDown','KeyS')-held('ArrowUp','KeyW')
   const length=Math.hypot(x,y)
@@ -97,4 +99,6 @@ function frame(now){
  requestAnimationFrame(frame)
 }
 progress()
+position($("#car"),car.x,car.y)
+sprites[0].style.opacity=1
 frame(last)
