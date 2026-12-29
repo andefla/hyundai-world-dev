@@ -1,3 +1,4 @@
+import {addFullscreen} from "./fullscreen.js"
 // Cada estación aporta una plantilla y sus estilos. El diálogo gestiona la navegación.
 export function present(dialog, template){
  const previous=dialog.firstElementChild
@@ -10,6 +11,7 @@ export function present(dialog, template){
  const reader=dialog.firstChild
  reader.append(template.content.cloneNode(true))
  for(const button of dialog.querySelectorAll('[data-exit]'))button.onclick=()=>{dialog.close();restore()}
+ addFullscreen(dialog)
  dialog.showModal()
  reader.focus()
  const reveal=new IntersectionObserver(entries=>{

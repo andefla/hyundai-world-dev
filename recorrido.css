@@ -64,3 +64,25 @@
 @media(prefers-reduced-motion:reduce){
  .campaign,.campaign *,.campaign.leaving img,.campaign.leaving>:not(img){animation:none!important;transition:none!important}
 }
+
+.fullscreen,#full.fullscreen{
+ display:flex;align-items:center;gap:9px;white-space:nowrap;
+ font:600 13px Manrope,Arial,sans-serif;color:white
+}
+.campaign .fullscreen,.story .fullscreen{
+ position:absolute;z-index:3;top:max(22px,env(safe-area-inset-top));right:3vw;
+ margin:0;padding:10px 14px;border:1px solid #ffffff75;border-radius:4px;
+ background:#001b39d9;animation:none
+}
+.fullscreen span,.campaign .fullscreen span{font-size:inherit;line-height:1.35}
+.campaign .fullscreen:hover,.story .fullscreen:hover{background:#002c5f; color:white}
+.campaign .fullscreen:hover span{translate:none}
+@media(max-width:900px),(min-width:1101px) and (max-width:1470px){#full span{display:none}}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .story .fullscreen{left:4vw;right:auto;top:10px;padding:10px}
+ .story .fullscreen span{display:none}
+ .campaign .fullscreen{top:max(6px,env(safe-area-inset-top));right:4vw;padding:7px 10px;font-size:12px}
+}
+@media(max-height:650px) and (max-aspect-ratio:5/4){
+ .farewell h1{margin-top:10px}
+}

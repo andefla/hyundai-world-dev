@@ -1,3 +1,4 @@
+import "./fullscreen.js"
 import {setupTour} from './recorrido.js'
 import {present} from './story.js'
 import {stations,driver} from './roads.js'
@@ -67,7 +68,6 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
 window.addEventListener('blur',()=>{keys.clear();speed=0})
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 const held=(a,b)=>keys.has(a)||keys.has(b)
 let dx=0,dy=0
 function frame(now){
